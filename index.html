@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drag Papers</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        #drop_zone {
+            width: 100%;
+            height: 200px;
+            border: 2px dashed #0087F7;
+            text-align: center;
+            padding: 20px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Drag Your Papers Here</h1>
+    <div id="drop_zone">Drop files here</div>
+    <script>
+        var dropZone = document.getElementById('drop_zone');
+
+        dropZone.addEventListener('dragover', function(event) {
+            event.preventDefault();
+        });
+
+        dropZone.addEventListener('drop', function(event) {
+            event.preventDefault();
+            var files = event.dataTransfer.files;
+            // Handle the dropped files
+            console.log(files);
+        });
+    </script>
+</body>
+</html>
